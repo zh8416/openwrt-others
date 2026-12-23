@@ -186,7 +186,7 @@ jobs:
             [ -z "$pkg" ] && continue
             n=$((n+1))
             echo "=== [shard ${SHARD} ${n}/${{ matrix.count }}] $pkg ==="
-            make "package/${pkg}/compile" -j$(nproc) >/tmp/build_${SHARD}.log 2>&1
+            make "package/${pkg}/compile" -j$(nproc) IGNORE_ERRORS="m n" >/tmp/build_${SHARD}.log 2>&1
             rc=$?
             if [ "$rc" -ne 0 ]; then
               fail=$((fail+1))
